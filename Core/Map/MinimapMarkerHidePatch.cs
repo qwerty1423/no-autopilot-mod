@@ -15,6 +15,11 @@ internal static class MinimapMarkerHidePatch
     [UsedImplicitly]
     private static void Postfix(HUDUnitMarker __instance)
     {
+        if (Plugin.EnableMinimapPatches?.Value == false)
+        {
+            return;
+        }
+
         if (Plugin.HideHudMarkersUnderMinimap?.Value != true)
         {
             return;

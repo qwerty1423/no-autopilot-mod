@@ -397,19 +397,19 @@ public class Plugin : BaseUnityPlugin
 
         ClampMinimapToScreen = Config.Bind("Settings - Map - Minimap", "05. Clamp to window", true, "Keep the minimap on screen.");
 
-        MinimapWidth = Config.Bind("Settings - Map - Minimap", "06. Width", 3840f, "Minimap width in UI units.");
+        MinimapWidth = Config.Bind("Settings - Map - Minimap", "06. Width", 640f, "Minimap width in UI units.");
 
-        MinimapHeight = Config.Bind("Settings - Map - Minimap", "07. Height", 3840f, "Minimap height in UI units.");
+        MinimapHeight = Config.Bind("Settings - Map - Minimap", "07. Height", 2000f, "Minimap height in UI units.");
 
-        MinimapOffsetX = Config.Bind("Settings - Map - Minimap", "08. Offset X", 900f, "Horizontal minimap offset in UI units.");
+        MinimapOffsetX = Config.Bind("Settings - Map - Minimap", "08. Offset X", 160f, "Horizontal minimap offset in UI units.");
 
-        MinimapOffsetY = Config.Bind("Settings - Map - Minimap", "09. Offset Y", 400f, "Vertical minimap offset in UI units.");
+        MinimapOffsetY = Config.Bind("Settings - Map - Minimap", "09. Offset Y", 200f, "Vertical minimap offset in UI units.");
 
         MinimapTerrainOpacity = Config.Bind("Settings - Map - Minimap", "10. Terrain Opacity", 0.3f, "Terrain opacity on the minimap.");
 
         MinimapGridOpacity = Config.Bind("Settings - Map - Minimap", "11. Grid Opacity", 0.2f, "Opacity of grid lines and labels on the minimap");
 
-        HideHudMarkersUnderMinimap = Config.Bind("Settings - Map - Minimap", "12. Hide unit markers in the minimap area", false, "Hide unit and building markers while they are inside the minimap area.");
+        HideHudMarkersUnderMinimap = Config.Bind("Settings - Map - Minimap", "12. Hide unit markers in the minimap area", true, "Hide unit and building markers while they are inside the minimap area.");
 
         // nav
         NavReachDistance = Config.Bind("Settings - Navigation", "1. Reach Distance", 2500f,

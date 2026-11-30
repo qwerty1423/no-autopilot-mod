@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+## [6.1.0]
+
+### Added
+
+- minimap height and width settings
+- minimap auto zoom
+- setting to hide unit markers that are under the minimap
+
 ## [6.0.1]
 
 ### Fixed
@@ -428,7 +436,8 @@ currently the autoland is not working.
 
 ## [4.8.4] - 2025-12-29
 
-[Unreleased]: https://github.com/qwerty1423/no-autopilot-mod/compare/v6.0.1...HEAD
+[Unreleased]: https://github.com/qwerty1423/no-autopilot-mod/compare/v6.1.0...HEAD
+[6.1.0]: https://github.com/qwerty1423/no-autopilot-mod/compare/v6.0.1...v6.1.0
 [6.0.1]: https://github.com/qwerty1423/no-autopilot-mod/compare/v6.0.0...v6.0.1
 [6.0.0]: https://github.com/qwerty1423/no-autopilot-mod/compare/v5.6.0...v6.0.0
 [5.6.0]: https://github.com/qwerty1423/no-autopilot-mod/compare/v5.5.3...v5.6.0

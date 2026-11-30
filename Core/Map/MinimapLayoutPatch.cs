@@ -182,18 +182,20 @@ internal static class MinimapLayoutPatch
         RectTransform mapRectTransform,
         RectTransform backgroundRectTransform)
     {
-        float size = Plugin.MinimapSize?.Value ?? 0f;
-        if (size <= 0f)
+        float width = Plugin.MinimapWidth?.Value ?? 0f;
+        float height = Plugin.MinimapHeight?.Value ?? 0f;
+        if (width <= 0f || height <= 0f)
         {
             return;
         }
 
-        Vector2 mapSize = Vector2.one * size;
+        Vector2 mapSize = new(width, height);
         mapRectTransform.sizeDelta = mapSize;
         backgroundRectTransform.sizeDelta = mapSize + new Vector2(MapBorderPadding, MapBorderPadding);
 
-        map.mapScaleMinimized = size;
-        map.mapScaleCurrent = size;
+        float scale = Mathf.Max(width, height);
+        map.mapScaleMinimized = scale;
+        map.mapScaleCurrent = scale;
     }
 
     private static void ApplyHudMapAnchorOffset()

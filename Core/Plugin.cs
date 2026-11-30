@@ -136,6 +136,10 @@ public class Plugin : BaseUnityPlugin
     public static ConfigEntry<float> MinimapOffsetX, MinimapOffsetY;
     public static ConfigEntry<float> MinimapTerrainOpacity, MinimapGridOpacity;
     public static ConfigEntry<bool> HideHudMarkersUnderMinimap;
+    public static ConfigEntry<bool> HideMinimapZeroDot;
+    public static ConfigEntry<bool> AutoZoomTarget, AutoZoomMissile;
+    public static ConfigEntry<float> AutoZoomMargin, AutoZoomMinScale, AutoZoomMaxScale, AutoZoomSmoothing;
+    public static ConfigEntry<float> AutoZoomMissileDelay;
 
     // Auto Jammer
     public static ConfigEntry<bool> EnableAutoJammer;
@@ -389,7 +393,7 @@ public class Plugin : BaseUnityPlugin
 
         EnableMinimapPatches = Config.Bind("Settings - Map - Minimap", "01. Enable Minimap Patches", false, "Enable the minimap patches, allows you to use the values below. Probably needs a restart to disable.");
 
-        MinimapDefaultZoom = Config.Bind("Settings - Map - Minimap", "02. Minimap Zoom", 0.5f, "Minimap zoom level. Requires a minimap reload after a change, so either enter the pause menu or open and close the map.");
+        MinimapDefaultZoom = Config.Bind("Settings - Map - Minimap", "02. Minimap Zoom", 0.75f, "Minimap zoom level. Requires a minimap reload after a change, so either enter the pause menu or open and close the map.");
 
         HideMinimapPanel = Config.Bind("Settings - Map - Minimap", "03. Hide Panel", true, "Hide the dark background behind the minimap.");
 
@@ -405,11 +409,27 @@ public class Plugin : BaseUnityPlugin
 
         MinimapOffsetY = Config.Bind("Settings - Map - Minimap", "09. Offset Y", 200f, "Vertical minimap offset in UI units.");
 
-        MinimapTerrainOpacity = Config.Bind("Settings - Map - Minimap", "10. Terrain Opacity", 0.3f, "Terrain opacity on the minimap.");
+        MinimapTerrainOpacity = Config.Bind("Settings - Map - Minimap", "10. Terrain Opacity", 1f, "Terrain opacity on the minimap.");
 
-        MinimapGridOpacity = Config.Bind("Settings - Map - Minimap", "11. Grid Opacity", 0.2f, "Opacity of grid lines and labels on the minimap");
+        MinimapGridOpacity = Config.Bind("Settings - Map - Minimap", "11. Grid Opacity", 0f, "Opacity of grid lines and labels on the minimap");
 
         HideHudMarkersUnderMinimap = Config.Bind("Settings - Map - Minimap", "12. Hide unit markers in the minimap area", true, "Hide unit and building markers while they are inside the minimap area.");
+
+        AutoZoomTarget = Config.Bind("Settings - Map - Minimap", "13. Auto zoom to selected target", false, "Tries to fit the selected target inside the minimap.");
+
+        AutoZoomMissile = Config.Bind("Settings - Map - Minimap", "14. Reset zoom on missile warning", false, "Return to the default minimap zoom while missile warnings are active.");
+
+        AutoZoomMargin = Config.Bind("Settings - Map - Minimap", "15. Auto zoom margin", 0.8f, "Lower values zoom out more.");
+
+        AutoZoomMinScale = Config.Bind("Settings - Map - Minimap", "16. Auto zoom min scale", 0.001f, "Lowest minimap scale the autozoom may use.");
+
+        AutoZoomMaxScale = Config.Bind("Settings - Map - Minimap", "17. Auto zoom max scale", 2f, "Highest minimap scale the autozoom may use.");
+
+        AutoZoomSmoothing = Config.Bind("Settings - Map - Minimap", "18. Auto zoom smoothing", 5f, "Lower is smoother.");
+
+        AutoZoomMissileDelay = Config.Bind("Settings - Map - Minimap", "19. Missile warning zoom reset delay", 1f, "Seconds to keep the default minimap zoom after the last missile warning.");
+
+        HideMinimapZeroDot = Config.Bind("Settings - Map - Minimap", "20. Hide green minimap dot", true, "Hide the forwardRef dot on the minimap.");
 
         // nav
         NavReachDistance = Config.Bind("Settings - Navigation", "1. Reach Distance", 2500f,

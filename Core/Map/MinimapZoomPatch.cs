@@ -38,6 +38,7 @@ internal static class MinimapZoomPatch
 
             ___mapScaleCenter.localScale = Vector3.one * scale;
             ___mapImage.transform.localScale = Vector3.one * scale;
+            MinimapAutoZoomPatch.ResetScale();
         }
         catch (Exception ex)
         {
@@ -74,6 +75,7 @@ internal static class MinimapZoomRestorePatch
 
             ___mapScaleCenter.localScale = Vector3.one * VanillaScale;
             ___mapImage.transform.localScale = Vector3.one * VanillaScale;
+            MinimapAutoZoomPatch.ResetScale();
         }
         catch (Exception ex)
         {

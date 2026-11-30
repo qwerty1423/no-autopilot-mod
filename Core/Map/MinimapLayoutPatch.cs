@@ -20,6 +20,7 @@ internal static class MinimapLayoutPatch
     private static Mask s_panelMask;
     private static RectMask2D s_panelRectMask;
     private static RectTransform s_canvasRect;
+    private static Transform s_forwardRef;
     private static Vector2? s_baseHudMapAnchorPos;
     private static readonly Vector3[] CanvasCorners = new Vector3[4];
     private static Vector2 s_cachedCanvasSize;
@@ -34,6 +35,7 @@ internal static class MinimapLayoutPatch
         s_panelMask = null;
         s_panelRectMask = null;
         s_canvasRect = null;
+        s_forwardRef = null;
         s_baseHudMapAnchorPos = null;
         s_canvasValid = false;
     }
@@ -79,6 +81,7 @@ internal static class MinimapLayoutPatch
             }
 
             ApplyPanelVisualSettings();
+            ApplyZeroDot();
             ApplyMapSize(__instance, ___mapRectTransform, ___backgroundRectTransform);
             ApplyHudMapAnchorOffset();
             ClampMapToCanvas(___mapRectTransform, s_hudMapAnchorRect, s_canvasRect);
@@ -174,6 +177,28 @@ internal static class MinimapLayoutPatch
         if (s_panelRectMask != null)
         {
             s_panelRectMask.enabled = !disableMask;
+        }
+    }
+
+    private static void ApplyZeroDot()
+    {
+        if (s_hudMapAnchorRect == null)
+        {
+            return;
+        }
+
+        s_forwardRef = s_forwardRef != null
+            ? s_forwardRef
+            : s_hudMapAnchorRect.Find("forwardRef");
+        if (s_forwardRef == null)
+        {
+            return;
+        }
+
+        bool hide = Plugin.HideMinimapZeroDot?.Value ?? false;
+        if (s_forwardRef.gameObject.activeSelf == hide)
+        {
+            s_forwardRef.gameObject.SetActive(!hide);
         }
     }
 

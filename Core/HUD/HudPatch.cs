@@ -68,6 +68,7 @@ internal static class HudPatch
             MinimapLayoutPatch.Reset();
             MinimapTerrainOpacityPatch.Reset();
             MinimapGridOpacityPatch.Reset();
+            MinimapAutoZoomPatch.Reset();
 
             APData.LocalAircraft = aircraft;
             APData.PlayerTransform = aircraft.transform;

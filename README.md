@@ -2,9 +2,6 @@
 
 This project is an unofficial community modification and is not affiliated with, sponsored by, or endorsed by Shockfront Studios Pty Ltd. Original Nuclear Option assets, vehicle designs, audio, and code are Copyright (c) 2026 Shockfront Studios Pty Ltd. All rights reserved. Nuclear Option and Shockfront Studios are trademarks or registered trademarks of Shockfront Studios Pty Ltd. Original mod content and all other trademarks belong to their respective owners.
 
----
-
-- [Changelog](#changelog)
 - [Installation](#installation)
 - [After updates](#after-updates)
 - [Issues and questions](#issues-and-questions)
@@ -13,29 +10,26 @@ This project is an unofficial community modification and is not affiliated with,
   - [Auto jam not working](#auto-jam-not-working)
   - [Aircraft oscillating on autopilot](#aircraft-oscillating-on-autopilot)
   - [ALS crashing aircraft](#als-crashing-aircraft)
-  - [Mod not working, none of the keys work](#mod-not-working-none-of-the-keys-work)
-  - [Any issue with aircraft flying differently after installing the mod with autopilot disabled](#any-issue-with-aircraft-flying-differently-after-installing-the-mod-with-autopilot-disabled)
+  - [Mod not working](#mod-not-working)
+  - [Aircraft flying differently with autopilot disabled](#aircraft-flying-differently-with-autopilot-disabled)
   - [Aircraft can't take off](#aircraft-cant-take-off)
   - [Disabling features](#disabling-features)
 - [Default controls](#default-controls)
-- [screenshot of an old version?](#screenshot-of-an-old-version)
 - [Features](#features)
-  - [Implemented features](#implemented-features)
-  - [Potential features](#potential-features)
-- [Autopilot](#autopilot)
-- [Auto Jammer](#auto-jammer)
-- [Fuel time and range display](#fuel-time-and-range-display)
-- [Auto-GCAS](#auto-gcas)
-- [Waypoints](#waypoints)
-- [ALS](#als)
-- [Minimap config](#minimap-config)
+  - [Autopilot](#autopilot)
+  - [Auto Jammer](#auto-jammer)
+  - [Fuel time and range display](#fuel-time-and-range-display)
+  - [Auto-GCAS](#auto-gcas)
+  - [Waypoints](#waypoints)
+  - [ALS](#als)
+  - [Minimap config](#minimap-config)
 - [Building from source](#building-from-source)
 
 ---
 
 Makeshift autopilot mod, intended as a stopgap until something better is available.
 
-## [Changelog](https://github.com/qwerty1423/no-autopilot-mod/blob/main/CHANGELOG.md)
+[Changelog](https://github.com/qwerty1423/no-autopilot-mod/blob/main/CHANGELOG.md)
 
 ## Installation
 
@@ -69,7 +63,7 @@ The pid is probably not tuned properly for that aircraft yet. You can tune it yo
 
 It probably works only for fixed wing aircraft. I think I only tested the ifrit and compass.
 
-### Mod not working, none of the keys work
+### Mod not working
 
 If this happened after an update, the update probably broke the mod.
 
@@ -77,7 +71,7 @@ If not soon after an update, then first check if you can install a different mod
 
 If it still isn't working, and others say that it isn't working, then the mod is probably just broken, wait for an update.
 
-### Any issue with aircraft flying differently after installing the mod with autopilot disabled
+### Aircraft flying differently with autopilot disabled
 
 First check if this issue is not present in vanilla. It might just be the wind.
 
@@ -93,9 +87,8 @@ Some features can be disabled in the config, it helps if you have bepinex config
 
 ## Default controls
 
-The autopilot can be configured using only the `F8` gui window and the map, so `F8` is probably the most important keybind to remember.
+The autopilot can be configured using only the `F8` window and the map, so `F8` is probably the most important keybind to remember.
 Leave blank the text boxes that you don't want to be controlled by the autopilot, then click set values.
-A more up to date version of the table below is included in one of the tooltips in the GUI, although without the table formatting. Currently only default controls included.
 
 | Action                      | Key                    | Description                                  |
 | :-------------------------- | :--------------------- | :------------------------------------------- |
@@ -115,22 +108,14 @@ A more up to date version of the table below is included in one of the tooltips 
 
 Level change requires a target altitude and a target speed. The default shortcut is `RShift + ;`.
 
-Large altitude adjustment key has minimum limit to reduce crashes when sea skimming if the key is accidentally pressed.
+The large altitude adjustment key has a minimum limit to reduce the chance of crashes when sea skimming if the key is accidentally pressed.
 
 Keys and UI colours are configurable in the BepInEx config file.
 The [BepInEx Configuration Manager](https://github.com/BepInEx/BepInEx.ConfigurationManager) is recommended for changing PID values and other settings in game.
 
 After installation of the config manager, you can press F1 to bring up the config.
 
-## screenshot of an old version?
-
-![imperialap](https://github.com/user-attachments/assets/23580e9d-2ea9-441d-8079-a181dab5c0cc)
-
 ## Features
-
-Some of the potential features may eventually be implemented.
-
-### Implemented features
 
 - autopilot
 - hud overlay with fuel time and range
@@ -142,18 +127,12 @@ Some of the potential features may eventually be implemented.
 - minor map improvements
 - singleplayer fbw disabler
 - autoland
-  
-### Potential features
 
-- terrain following
-- proper helicopter support
-- auto take-off
-
-## Autopilot
+### Autopilot
 
 <https://github.com/user-attachments/assets/3d2eaeaa-b810-4353-a4b6-90a1107e3cb9>
 
-Autopilot controls roll, pitch, and yaw. (helicopters somehow work, but probably require small ascent/descent rate limits). Ascent/descent rate limits and target altitude can be configured with keyboard while flying. Target bank angle can be set so that plane turns in a circle. Making inputs will disengage the autopilot by default, the thresholds for this can be configured.
+Autopilot controls roll, pitch, and yaw. (helicopters somehow work, but probably require small ascent/descent rate limits). Ascent/descent rate limits and target altitude can be configured with the keyboard while flying. Target bank angle can be set so that the plane turns in a circle. Making inputs will disengage the autopilot by default, the thresholds for this can be configured.
 
 Displays current settings on the HUD. There is also a GUI that opens with F8 key by default.
 
@@ -161,15 +140,15 @@ PID values can be tuned further if you like, but the defaults should be quite ef
 
 Some default pid profiles for each aircraft are provided, you can override them in the bepinex config manager or by creating JSON files with the correct name and format.
 
-## Auto Jammer
+### Auto Jammer
 
 Adds an auto jammer for offensive jamming pods, that will jam if capacitor is full (by default). The auto jammer will hit the fire button if there is a target selected and the jammer pods are selected.
 
-## Fuel time and range display
+### Fuel time and range display
 
 Displays fuel time remaining and range. Units use the game's metric/imperial setting.
 
-## Auto-GCAS
+### Auto-GCAS
 
 <https://github.com/user-attachments/assets/aca3060d-a035-4750-953d-b189f833b2e2>
 
@@ -177,17 +156,17 @@ Will pull up if you are going to hit the ground and warns you a while before. Ca
 
 Video is old, so the chevron indicator is missing.
 
-## Waypoints
+### Waypoints
 
 <https://github.com/user-attachments/assets/1ac109a4-bc84-49ed-8141-55bc9a217607>
 
 Right click / shift + right click on the map to make a path, then press equals (to enable autopilot) and F8 (to bring up the UI). Click the nav mode toggle to enable nav mode. Hover mouse over the UI for tooltips. Setting waypoints will work as long as you don't create any yellow unit path lines, so as long as the first unit you have selected is not commandable then you can make a waypoint.
 
-## ALS
+### ALS
 
-default shortcut is `left ctrl` + `=`. Your plane will attempt to land itself. uses the logic that AI planes use to land. only works for planes.
+The default shortcut is `left ctrl` + `=`. Your plane will attempt to land itself. Uses the logic that AI planes use to land.
 
-## Minimap config
+### Minimap config
 
 The minimap can be resized, its appearance and location can be changed, and its zoom can be adjusted. To do so, enable the minimap patches in the bepinex config manager.
 

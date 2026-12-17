@@ -87,7 +87,7 @@ internal static class TaxiRoadPathfindGuardPatch
             return false;
         }
 
-        bool hasRoad = network.TryGetNearestRoad(startPos, out Road startRoad);
+        bool hasRoad = network.TryGetRoadOn(startPos, out Road startRoad);
         if (hasRoad && (startRoad.startNode == null || startRoad.endNode == null))
         {
             Plugin.Logger.LogError("[TaxiNetworkPatch] Taxi network has a road without nodes.");
@@ -102,7 +102,7 @@ internal static class TaxiRoadPathfindGuardPatch
             return false;
         }
 
-        bool hasTargetRoad = network.TryGetNearestRoad(targetPos, out Road targetRoad);
+        bool hasTargetRoad = network.TryGetRoadOn(targetPos, out Road targetRoad);
         if (hasTargetRoad && (targetRoad.startNode == null || targetRoad.endNode == null))
         {
             Plugin.Logger.LogError("[TaxiNetworkPatch] Taxi target road has no nodes.");

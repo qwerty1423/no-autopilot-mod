@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [6.1.1]
+
+- patch for 0.35
+
 ## [6.1.0]
 
 ### Added
@@ -436,7 +440,8 @@ currently the autoland is not working.
 
 ## [4.8.4] - 2025-12-29
 
-[Unreleased]: https://github.com/qwerty1423/no-autopilot-mod/compare/v6.1.0...HEAD
+[Unreleased]: https://github.com/qwerty1423/no-autopilot-mod/compare/v6.1.1...HEAD
+[6.1.1]: https://github.com/qwerty1423/no-autopilot-mod/compare/v6.1.0...v6.1.1
 [6.1.0]: https://github.com/qwerty1423/no-autopilot-mod/compare/v6.0.1...v6.1.0
 [6.0.1]: https://github.com/qwerty1423/no-autopilot-mod/compare/v6.0.0...v6.0.1
 [6.0.0]: https://github.com/qwerty1423/no-autopilot-mod/compare/v5.6.0...v6.0.0

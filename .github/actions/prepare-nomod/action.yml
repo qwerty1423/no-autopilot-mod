@@ -15,12 +15,12 @@ outputs:
 runs:
   using: composite
   steps:
-    - name: Cache Managed assemblies
-      id: cache
-      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
-      with:
-        path: ~/nomod-managed
-        key: nomod-managed-2
+      - name: Cache Managed assemblies
+        id: cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: ~/nomod-managed
+          key: nomod-managed-3
 
     - name: Check managed dir
       id: managed
@@ -79,9 +79,21 @@ runs:
           exit 1
         fi
 
-        version="$(grep -aoE '[0-9]+\.[0-9]+\.[0-9]+' "$install_dir/NuclearOptionServer_Data/globalgamemanagers" 2>/dev/null |
-          grep -vE '^20[0-9][0-9]\.' |
-          head -n1 || true)"
+        version="$(python3 - "$install_dir/NuclearOptionServer_Data/globalgamemanagers" <<'PY'
+        import re
+        import sys
+
+        with open(sys.argv[1], "rb") as f:
+            data = f.read()
+
+        versions = [
+            s.decode("ascii")
+            for s in re.findall(rb"[ -~]{2,}", data)
+            if re.fullmatch(rb"[0-9]+\.[0-9]+(?:\.[0-9]+)?", s)
+        ]
+        print(versions[-1] if versions else "")
+        PY
+        )"
         build_hash="$(tr -d '\r\n' < "$install_dir/build-hash.txt" 2>/dev/null || true)"
 
         rm -rf "$HOME/nomod-managed.tmp"

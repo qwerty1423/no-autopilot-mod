@@ -40,5 +40,10 @@
       <Private>false</Private>
       <ExternallyResolved>true</ExternallyResolved>
     </Reference>
+    <Reference Include="Unity.Collections">
+      <HintPath>$(ManagedDir)/Unity.Collections.dll</HintPath>
+      <Private>false</Private>
+      <ExternallyResolved>true</ExternallyResolved>
+    </Reference>
   </ItemGroup>
 </Project>

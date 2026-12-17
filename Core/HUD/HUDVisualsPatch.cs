@@ -157,7 +157,7 @@ internal static class HUDVisualsPatch
             .InverseTransformPoint(s_physicalRefLabel.transform.position);
     }
 
-    private static void UpdatePhysicalOverlay(float currentSize, float scaleRatio)
+    private static void UpdatePhysicalOverlay(float scaleRatio)
     {
         if (s_physicalRoot == null || s_physicalRoot.HUDCenter == null || s_physicalRefLabel == null)
         {
@@ -317,7 +317,7 @@ internal static class HUDVisualsPatch
                     s_infoOverlayObj.SetActive(false);
                 }
 
-                UpdatePhysicalOverlay(currentSize, scaleRatio);
+                UpdatePhysicalOverlay(scaleRatio);
             }
             else
             {

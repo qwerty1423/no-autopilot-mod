@@ -139,7 +139,7 @@ public static class GainScheduleDrawer
         {
             if (APData.PlayerRB != null)
             {
-                float speed = APData.PlayerRB.velocity.magnitude;
+                float speed = APData.PlayerRB.linearVelocity.magnitude;
                 float currentQ = GainScheduler.DynamicPressure(speed, APData.CurrentAlt);
                 GUILayout.Label($"<color=#00FFFF>Current Q: {currentQ:F0} Pa</color> " +
                                 $"(Alt: {APData.CurrentAlt:F0}m, Spd: {speed:F0}m/s)",

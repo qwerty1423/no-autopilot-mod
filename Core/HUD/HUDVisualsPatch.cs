@@ -196,7 +196,7 @@ internal static class HUDVisualsPatch
                 s_overlayText.enableAutoSizing = false;
                 s_overlayText.richText = true;
                 s_overlayText.alignment = TextAlignmentOptions.TopLeft;
-                s_overlayText.enableWordWrapping = false;
+                s_overlayText.textWrappingMode = TextWrappingModes.NoWrap;
                 s_overlayText.overflowMode = TextOverflowModes.Overflow;
                 RectTransform rect = s_infoOverlayObj.GetComponent<RectTransform>();
                 rect.pivot = new Vector2(0, 1);
@@ -556,7 +556,7 @@ internal static class HUDVisualsPatch
                         t.fontStyle = FontStyles.Normal;
                         t.text = txt;
                         t.alignment = TextAlignmentOptions.Center;
-                        t.enableWordWrapping = false;
+                        t.textWrappingMode = TextWrappingModes.NoWrap;
                         t.overflowMode = TextOverflowModes.Overflow;
                         t.enableAutoSizing = false;
 

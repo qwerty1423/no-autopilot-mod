@@ -191,8 +191,8 @@ internal static class ControlOverridePatch
             Vector3 pUp = APData.PlayerTransform.up;
             Vector3 localAngVel = APData.PlayerTransform.InverseTransformDirection(APData.PlayerRB.angularVelocity);
             float rollRate = localAngVel.z * Mathf.Rad2Deg;
-            Vector3 flatVel = Vector3.ProjectOnPlane(APData.PlayerRB.velocity, Vector3.up);
-            Vector3 airVel = APData.PlayerRB.velocity - APData.LocalAircraft.GetWindVelocity();
+            Vector3 flatVel = Vector3.ProjectOnPlane(APData.PlayerRB.linearVelocity, Vector3.up);
+            Vector3 airVel = APData.PlayerRB.linearVelocity - APData.LocalAircraft.GetWindVelocity();
             Vector3 localVel = APData.PlayerTransform.InverseTransformDirection(airVel);
 
             float sideslip = Mathf.Atan2(localVel.x, localVel.z) * Mathf.Rad2Deg;
@@ -200,7 +200,7 @@ internal static class ControlOverridePatch
             float dt = Mathf.Max(Time.fixedDeltaTime, 0.0001f);
             float noiseT = Time.time * Plugin.RandomSpeed.Value;
 
-            float speed3d = APData.PlayerRB.velocity.magnitude;
+            float speed3d = APData.PlayerRB.linearVelocity.magnitude;
             float airSpeed3d = airVel.magnitude;
             float currentQ = GainScheduler.DynamicPressure(airSpeed3d, APData.CurrentAlt);
 
@@ -313,7 +313,7 @@ internal static class ControlOverridePatch
 
                 if (speed3d > 0f)
                 {
-                    Vector3 velocity = APData.PlayerRB.velocity;
+                    Vector3 velocity = APData.PlayerRB.linearVelocity;
                     float descentRate = velocity.y < 0 ? Mathf.Abs(velocity.y) : 0f;
 
                     float currentRollAbs = Mathf.Abs(APData.CurrentRoll);
@@ -885,7 +885,7 @@ internal static class ControlOverridePatch
 
                         if ((APData.TargetTrack >= 0f ||
                             PIDLogger.IsTesting(PIDLogger.StepTarget.Trk)) &&
-                            APData.PlayerRB.velocity.sqrMagnitude > 1f &&
+                            APData.PlayerRB.linearVelocity.sqrMagnitude > 1f &&
                             !APData.GCASActive && flatVel.sqrMagnitude > 1f)
                         {
                             float curTrk = Quaternion.LookRotation(flatVel).eulerAngles.y;
@@ -1020,7 +1020,7 @@ internal static class ControlOverridePatch
 
                 if ((pilotPitch || isWaitingToReengage) && !APData.GCASActive)
                 {
-                    float currentVS = APData.PlayerRB.velocity.y;
+                    float currentVS = APData.PlayerRB.linearVelocity.y;
                     float currentPitch = Mathf.Asin(Mathf.Clamp(pForward.y, -1f, 1f)) * Mathf.Rad2Deg;
 
                     PidAlt.Update(APData.CurrentAlt, APData.CurrentAlt,
@@ -1054,7 +1054,7 @@ internal static class ControlOverridePatch
                     // Altitude hold
                     else if (APData.TargetAlt > 0f || pitchTest)
                     {
-                        float currentVS = APData.PlayerRB.velocity.y;
+                        float currentVS = APData.PlayerRB.linearVelocity.y;
                         float altError = APData.TargetAlt - APData.CurrentAlt;
                         float absAltError = Mathf.Abs(altError);
                         float captureDecel = Mathf.Max(ActivePid.LvlChgCaptureDecelG, 0.01f) * 9.81f;

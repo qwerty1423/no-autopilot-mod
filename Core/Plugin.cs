@@ -772,7 +772,7 @@ public class Plugin : BaseUnityPlugin
 
             if (APData.PlayerRB != null)
             {
-                float rawSpeed = APData.PlayerRB.velocity.magnitude;
+                float rawSpeed = APData.PlayerRB.linearVelocity.magnitude;
                 float alpha = 1.0f - Mathf.Exp(-Time.deltaTime * 2.0f);
                 APData.SpeedEma = Mathf.Max(Mathf.Lerp(APData.SpeedEma, rawSpeed, alpha), 0.0001f);
             }
@@ -851,9 +851,9 @@ public class Plugin : BaseUnityPlugin
                     APData.TargetTrack = -1f;
                     APData.TargetRoll = 0f;
                 }
-                else if (APData.PlayerRB != null && APData.PlayerRB.velocity.sqrMagnitude > 1f)
+                else if (APData.PlayerRB != null && APData.PlayerRB.linearVelocity.sqrMagnitude > 1f)
                 {
-                    Vector3 flatVel = Vector3.ProjectOnPlane(APData.PlayerRB.velocity, Vector3.up);
+                    Vector3 flatVel = Vector3.ProjectOnPlane(APData.PlayerRB.linearVelocity, Vector3.up);
                     APData.TargetTrack = Quaternion.LookRotation(flatVel).eulerAngles.y;
                     if (APData.TargetRoll == -999f || APData.TargetRoll == 0f)
                     {
@@ -925,7 +925,7 @@ public class Plugin : BaseUnityPlugin
                 {
                     float currentTAS = APData.LocalAircraft != null
                         ? APData.LocalAircraft.speed
-                        : APData.PlayerRB.velocity.magnitude;
+                        : APData.PlayerRB.linearVelocity.magnitude;
                     if (APData.SpeedHoldIsMach)
                     {
                         float currentAlt = APData.LocalAircraft != null ? APData.LocalAircraft.GlobalPosition().y : 0f;
@@ -964,7 +964,7 @@ public class Plugin : BaseUnityPlugin
                     {
                         float currentTAS = APData.LocalAircraft != null
                             ? APData.LocalAircraft.speed
-                            : APData.PlayerRB.velocity.magnitude;
+                            : APData.PlayerRB.linearVelocity.magnitude;
                         if (APData.SpeedHoldIsMach)
                         {
                             float currentAlt = APData.LocalAircraft != null ? APData.LocalAircraft.GlobalPosition().y : 0f;
@@ -1366,16 +1366,16 @@ public class Plugin : BaseUnityPlugin
 
         GUILayout.BeginVertical();
 
-        float currentVS = APData.PlayerRB.velocity.y;
+        float currentVS = APData.PlayerRB.linearVelocity.y;
 
         float currentAlt = APData.LocalAircraft.GlobalPosition().y;
         float sos = LevelInfo.GetSpeedOfSound(currentAlt);
-        float currentSpeed = APData.PlayerRB.velocity.magnitude;
+        float currentSpeed = APData.PlayerRB.linearVelocity.magnitude;
 
         float currentTrack = 0f;
-        if (APData.PlayerRB.velocity.sqrMagnitude > 1f)
+        if (APData.PlayerRB.linearVelocity.sqrMagnitude > 1f)
         {
-            Vector3 flatVel = Vector3.ProjectOnPlane(APData.PlayerRB.velocity, Vector3.up);
+            Vector3 flatVel = Vector3.ProjectOnPlane(APData.PlayerRB.linearVelocity, Vector3.up);
             currentTrack = Quaternion.LookRotation(flatVel).eulerAngles.y;
         }
 
@@ -2275,7 +2275,7 @@ public class Plugin : BaseUnityPlugin
 
         try
         {
-            NetworkServer serverInstance = FindObjectOfType<NetworkServer>();
+            NetworkServer serverInstance = FindFirstObjectByType<NetworkServer>();
             if (serverInstance != null)
             {
                 bool isServerActive = serverInstance.Active;
@@ -2290,7 +2290,7 @@ public class Plugin : BaseUnityPlugin
                 }
             }
 
-            NetworkClient clientInstance = FindObjectOfType<NetworkClient>();
+            NetworkClient clientInstance = FindFirstObjectByType<NetworkClient>();
             if (clientInstance != null)
             {
                 bool isClientActive = clientInstance.Active;

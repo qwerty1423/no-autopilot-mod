@@ -2255,6 +2255,8 @@ public class Plugin : BaseUnityPlugin
             MinimapLayoutPatch.Reset();
             MinimapTerrainOpacityPatch.Reset();
             MinimapGridOpacityPatch.Reset();
+            RewiredConfigManager.Reset();
+            InputHelper.Reset();
             CleanUpFBW();
         }
         catch (Exception ex)

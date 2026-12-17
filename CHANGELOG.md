@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [6.1.2]
+
+- fix rewired log spam on game start
+
 ## [6.1.1]
 
 - patch for 0.35
@@ -440,7 +444,8 @@ currently the autoland is not working.
 
 ## [4.8.4] - 2025-12-29
 
-[Unreleased]: https://github.com/qwerty1423/no-autopilot-mod/compare/v6.1.1...HEAD
+[Unreleased]: https://github.com/qwerty1423/no-autopilot-mod/compare/v6.1.2...HEAD
+[6.1.2]: https://github.com/qwerty1423/no-autopilot-mod/compare/v6.1.1...v6.1.2
 [6.1.1]: https://github.com/qwerty1423/no-autopilot-mod/compare/v6.1.0...v6.1.1
 [6.1.0]: https://github.com/qwerty1423/no-autopilot-mod/compare/v6.0.1...v6.1.0
 [6.0.1]: https://github.com/qwerty1423/no-autopilot-mod/compare/v6.0.0...v6.0.1

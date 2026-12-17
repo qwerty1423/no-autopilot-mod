@@ -37,8 +37,18 @@ public static class InputHelper
 
     private static bool Poll(ConfigEntry<string> rw, bool checkDown)
     {
-        if (rw == null || ReInput.controllers == null)
+        if (rw == null)
         {
+            return false;
+        }
+
+        if (!ReInput.isReady)
+        {
+            if (Cache.Count > 0)
+            {
+                Cache.Clear();
+            }
+
             return false;
         }
 

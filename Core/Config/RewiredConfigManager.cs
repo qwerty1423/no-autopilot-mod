@@ -31,7 +31,7 @@ internal static class RewiredConfigManager
 
     public static void Update()
     {
-        if (!s_isListening || ReInput.controllers == null)
+        if (!s_isListening || !ReInput.isReady)
         {
             return;
         }

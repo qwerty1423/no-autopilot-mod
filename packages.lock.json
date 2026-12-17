@@ -50,9 +50,9 @@
       },
       "UnityEngine.Modules": {
         "type": "Direct",
-        "requested": "[2022.3.62, )",
-        "resolved": "2022.3.62",
-        "contentHash": "zpu5dELUCFt7Rvvzp50iTrfVusJg+2gmlcaytGEoHYuIP+AOv57X272czjp+sA8N1onPo/IiHFnOEFtT9rLJBA=="
+        "requested": "[6000.3.28, )",
+        "resolved": "6000.3.28",
+        "contentHash": "Y08ojHC2Sq/UaRSBFhdD/PnGpELk0IHQV7PtCrV+8XWigy+VRO+mcX9JuvvdaYbXij/+W0+sJIiTvFtns1/rpg=="
       },
       "BepInEx.BaseLib": {
         "type": "Transitive",

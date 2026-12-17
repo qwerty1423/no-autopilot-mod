@@ -8,6 +8,8 @@ using JetBrains.Annotations;
 using NOAutopilot.Core.Flight;
 using NOAutopilot.Core.PID;
 
+using NuclearOption.PhysicalHUD;
+
 using TMPro;
 
 using UnityEngine;
@@ -21,6 +23,12 @@ internal static class HUDVisualsPatch
 {
     private static GameObject s_infoOverlayObj;
     private static TextMeshProUGUI s_overlayText;
+    private static PhysicalHUDRoot s_physicalRoot;
+    private static PhysicalFuelGauge s_physicalFuelGauge;
+    private static TextMeshPro s_physicalRefLabel;
+    private static GameObject s_physicalOverlayObj;
+    private static TextMeshPro s_physicalOverlayText;
+    private static Vector3 s_physicalLabelPosOffset;
 
     private static GameObject s_gcasLeftObj;
     private static GameObject s_gcasRightObj;
@@ -55,6 +63,17 @@ internal static class HUDVisualsPatch
 
         s_infoOverlayObj = null;
         s_overlayText = null;
+
+        if (s_physicalOverlayObj != null)
+        {
+            Object.Destroy(s_physicalOverlayObj);
+        }
+
+        s_physicalOverlayObj = null;
+        s_physicalOverlayText = null;
+        s_physicalRoot = null;
+        s_physicalFuelGauge = null;
+        s_physicalRefLabel = null;
 
         if (s_gcasLeftObj)
         {
@@ -107,6 +126,81 @@ internal static class HUDVisualsPatch
         sb.Append(color).Append('>').Append(text).Append("</color>");
     }
 
+    private static bool IsPhysicalHud()
+    {
+        HUDModeManager modeManager = SceneSingleton<HUDModeManager>.i;
+        return modeManager != null && modeManager.IsPhysical3D;
+    }
+
+    private static void CachePhysicalReference()
+    {
+        s_physicalRoot = SceneSingleton<PhysicalHUDRoot>.i;
+        if (s_physicalRoot == null || s_physicalRoot.HUDCenter == null)
+        {
+            s_physicalRoot = null;
+            s_physicalFuelGauge = null;
+            s_physicalRefLabel = null;
+            return;
+        }
+
+        s_physicalFuelGauge = s_physicalRoot.GetComponentInChildren<PhysicalFuelGauge>(true);
+        s_physicalRefLabel = s_physicalFuelGauge != null ? s_physicalFuelGauge.fuelLabel : null;
+
+        if (s_physicalRefLabel == null)
+        {
+            s_physicalRefLabel = s_physicalRoot.GetComponentInChildren<TextMeshPro>(true);
+            s_physicalLabelPosOffset = Vector3.zero;
+            return;
+        }
+
+        s_physicalLabelPosOffset = s_physicalRoot.HUDCenter
+            .InverseTransformPoint(s_physicalRefLabel.transform.position);
+    }
+
+    private static void UpdatePhysicalOverlay(float currentSize, float scaleRatio)
+    {
+        if (s_physicalRoot == null || s_physicalRoot.HUDCenter == null || s_physicalRefLabel == null)
+        {
+            return;
+        }
+
+        if (!s_physicalOverlayObj)
+        {
+            s_physicalOverlayObj = Object.Instantiate(s_physicalRefLabel.gameObject, s_physicalRoot.HUDCenter);
+            s_physicalOverlayObj.name = "AP_CombinedOverlay_Physical";
+            s_physicalOverlayText = s_physicalOverlayObj.GetComponent<TextMeshPro>();
+            if (s_physicalOverlayText == null)
+            {
+                Object.Destroy(s_physicalOverlayObj);
+                s_physicalOverlayObj = null;
+                return;
+            }
+
+            s_physicalOverlayText.enabled = true;
+            s_physicalOverlayText.enableAutoSizing = false;
+            s_physicalOverlayText.richText = true;
+            s_physicalOverlayText.alignment = TextAlignmentOptions.TopLeft;
+            s_physicalOverlayText.textWrappingMode = TextWrappingModes.NoWrap;
+            s_physicalOverlayText.overflowMode = TextOverflowModes.Overflow;
+            RectTransform rect = s_physicalOverlayObj.GetComponent<RectTransform>();
+            rect.pivot = new Vector2(0, 1);
+            rect.anchorMin = new Vector2(0, 1);
+            rect.anchorMax = new Vector2(0, 1);
+            rect.localScale = s_physicalRefLabel.transform.localScale;
+            rect.localRotation = Quaternion.identity;
+        }
+
+        s_physicalOverlayObj.SetActive(true);
+        s_physicalOverlayText.fontSize = s_physicalRefLabel.fontSize * scaleRatio;
+
+        float worldPerPixel = s_physicalRoot.CollimatedHalfHeight /
+                              Mathf.Max(1f, Screen.height * 0.5f);
+        float finalX = Plugin.OverlayOffsetX.Value * scaleRatio * worldPerPixel;
+        float finalY = Plugin.OverlayOffsetY.Value * scaleRatio * worldPerPixel;
+        s_physicalOverlayObj.transform.localPosition =
+            s_physicalLabelPosOffset + new Vector3(finalX, finalY, 0f);
+    }
+
     [UsedImplicitly]
     private static void Postfix(FlightHud __instance)
     {
@@ -120,6 +214,11 @@ internal static class HUDVisualsPatch
             if (s_infoOverlayObj != null)
             {
                 s_infoOverlayObj.SetActive(false);
+            }
+
+            if (s_physicalOverlayObj != null)
+            {
+                s_physicalOverlayObj.SetActive(false);
             }
 
             if (s_gcasLeftObj != null)
@@ -165,20 +264,42 @@ internal static class HUDVisualsPatch
                 return;
             }
 
-            if (s_lastVehicleChecked != currentVehicleObj || s_cachedFuelGauge == null)
-            {
-                s_lastVehicleChecked = currentVehicleObj;
-                s_cachedFuelGauge = __instance.GetComponentInChildren<FuelGauge>(true);
+            bool physicalHud = IsPhysicalHud();
 
-                if (s_cachedFuelGauge != null)
+            if (s_lastVehicleChecked != currentVehicleObj || s_cachedFuelGauge == null ||
+                (physicalHud && s_physicalRefLabel == null))
+            {
+                bool vehicleChanged = s_lastVehicleChecked != currentVehicleObj;
+                if (vehicleChanged)
                 {
-                    s_cachedRefLabel = s_cachedFuelGauge.fuelLabel;
-                    s_fuelLabelPosOffset = __instance.GetHUDCenter()
-                        .InverseTransformPoint(s_cachedRefLabel.transform.position);
+                    s_lastVehicleChecked = currentVehicleObj;
+                    s_cachedFuelGauge = null;
+                    s_cachedRefLabel = null;
+                    s_physicalFuelGauge = null;
+                    s_physicalRefLabel = null;
+                    s_rangeFilter?.Reset();
+                    s_fuelFlowFilter?.Reset();
                 }
 
-                s_rangeFilter?.Reset();
-                s_fuelFlowFilter?.Reset();
+                if (s_cachedFuelGauge == null)
+                {
+                    s_cachedFuelGauge = __instance.GetComponentInChildren<FuelGauge>(true);
+
+                    if (s_cachedFuelGauge != null)
+                    {
+                        s_cachedRefLabel = s_cachedFuelGauge.fuelLabel;
+                        if (s_cachedRefLabel != null)
+                        {
+                            s_fuelLabelPosOffset = __instance.GetHUDCenter()
+                                .InverseTransformPoint(s_cachedRefLabel.transform.position);
+                        }
+                    }
+                }
+
+                if (physicalHud && s_physicalRefLabel == null)
+                {
+                    CachePhysicalReference();
+                }
             }
 
             if (s_cachedFuelGauge == null || s_cachedRefLabel == null)
@@ -186,35 +307,53 @@ internal static class HUDVisualsPatch
                 return;
             }
 
-            if (!s_infoOverlayObj)
-            {
-                s_infoOverlayObj = Object.Instantiate(s_cachedRefLabel.gameObject, __instance.GetHUDCenter());
-                s_infoOverlayObj.name = "AP_CombinedOverlay";
-                s_infoOverlayObj.transform.localPosition = s_fuelLabelPosOffset;
-                s_overlayText = s_infoOverlayObj.GetComponent<TextMeshProUGUI>();
-                s_overlayText.enabled = true;
-                s_overlayText.enableAutoSizing = false;
-                s_overlayText.richText = true;
-                s_overlayText.alignment = TextAlignmentOptions.TopLeft;
-                s_overlayText.textWrappingMode = TextWrappingModes.NoWrap;
-                s_overlayText.overflowMode = TextOverflowModes.Overflow;
-                RectTransform rect = s_infoOverlayObj.GetComponent<RectTransform>();
-                rect.pivot = new Vector2(0, 1);
-                rect.anchorMin = new Vector2(0, 1);
-                rect.anchorMax = new Vector2(0, 1);
-                rect.localScale = s_cachedRefLabel.transform.localScale;
-                rect.localRotation = Quaternion.identity;
-                s_infoOverlayObj.SetActive(true);
-            }
-
             float currentSize = PlayerSettings.hudTextSize;
             float scaleRatio = currentSize / 40f;
-            s_overlayText.fontSize = (int)currentSize;
 
-            // Vector3 refLocalPos = _cachedRefLabel.transform.localPosition;
-            float finalX = Plugin.OverlayOffsetX.Value * scaleRatio;
-            float finalY = Plugin.OverlayOffsetY.Value * scaleRatio;
-            s_infoOverlayObj.transform.localPosition = s_fuelLabelPosOffset + new Vector3(finalX, finalY, 0);
+            if (physicalHud)
+            {
+                if (s_infoOverlayObj != null && s_infoOverlayObj.activeSelf)
+                {
+                    s_infoOverlayObj.SetActive(false);
+                }
+
+                UpdatePhysicalOverlay(currentSize, scaleRatio);
+            }
+            else
+            {
+                if (s_physicalOverlayObj != null && s_physicalOverlayObj.activeSelf)
+                {
+                    s_physicalOverlayObj.SetActive(false);
+                }
+
+                if (!s_infoOverlayObj)
+                {
+                    s_infoOverlayObj = Object.Instantiate(s_cachedRefLabel.gameObject, __instance.GetHUDCenter());
+                    s_infoOverlayObj.name = "AP_CombinedOverlay";
+                    s_infoOverlayObj.transform.localPosition = s_fuelLabelPosOffset;
+                    s_overlayText = s_infoOverlayObj.GetComponent<TextMeshProUGUI>();
+                    s_overlayText.enabled = true;
+                    s_overlayText.enableAutoSizing = false;
+                    s_overlayText.richText = true;
+                    s_overlayText.alignment = TextAlignmentOptions.TopLeft;
+                    s_overlayText.textWrappingMode = TextWrappingModes.NoWrap;
+                    s_overlayText.overflowMode = TextOverflowModes.Overflow;
+                    RectTransform rect = s_infoOverlayObj.GetComponent<RectTransform>();
+                    rect.pivot = new Vector2(0, 1);
+                    rect.anchorMin = new Vector2(0, 1);
+                    rect.anchorMax = new Vector2(0, 1);
+                    rect.localScale = s_cachedRefLabel.transform.localScale;
+                    rect.localRotation = Quaternion.identity;
+                    s_infoOverlayObj.SetActive(true);
+                }
+
+                s_overlayText.fontSize = (int)currentSize;
+
+                // Vector3 refLocalPos = _cachedRefLabel.transform.localPosition;
+                float finalX = Plugin.OverlayOffsetX.Value * scaleRatio;
+                float finalY = Plugin.OverlayOffsetY.Value * scaleRatio;
+                s_infoOverlayObj.transform.localPosition = s_fuelLabelPosOffset + new Vector3(finalX, finalY, 0);
+            }
 
             Aircraft aircraft = APData.LocalAircraft;
             if (aircraft != null)
@@ -529,9 +668,14 @@ internal static class HUDVisualsPatch
                     }
 
                     string newText = SbHud.ToString();
-                    if (newText != s_overlayText.text)
+                    if (s_overlayText != null && s_overlayText.text != newText)
                     {
                         s_overlayText.text = newText;
+                    }
+
+                    if (s_physicalOverlayText != null && s_physicalOverlayText.text != newText)
+                    {
+                        s_physicalOverlayText.text = newText;
                     }
                 }
             }
